@@ -399,3 +399,175 @@
     height: 220px;
   }
 }
+/* ========== Sprint 2: formulários, selo, filtros e painel do trecho ========== */
+
+.bloco {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgb(18 48 86 / 7%);
+}
+
+.bloco h3 {
+  color: var(--navy);
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.campo,
+.filtros label,
+.campo-status {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.campo input,
+.campo select,
+.campo textarea,
+.filtros select,
+.campo-status select {
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.campo textarea {
+  min-height: 72px;
+  resize: vertical;
+  font: inherit;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible,
+.filtros select:focus-visible,
+.campo-status select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.formulario-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.erro {
+  color: #b42318;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.link-acao:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* Lista de trechos com seleção */
+.trecho-item {
+  display: grid;
+  gap: 6px;
+}
+
+.trecho-item.ativo .linha {
+  outline: 2px solid var(--navy-2);
+}
+
+.trecho-acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+/* Filtros e lista de ocorrências */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ocorrencia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px 18px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.ocorrencia.resolvida .linha-titulo {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Selo de gravidade: uma cor para cada valor */
+.selo {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.selo-baixa {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.selo-media {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.selo-alta {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Painel do trecho */
+.alerta {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.bloco .indicadores {
+  margin-top: 0;
+}
+
+.ind dd.ind-texto {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 700px) {
+  .ocorrencia {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}

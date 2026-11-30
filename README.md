@@ -1,63 +1,104 @@
 # Motiva App: apoio ao profissional de campo
 
-Desafio Motiva · Sprint 1 · FIAP · Turma 2TIAPR · 2026
+Desafio Motiva · Sprint 2 · FIAP · Turma 2TIAPR · 2026
 
-## O problema
+## O que a plataforma faz
 
-Árvores com galhos acima do permitido e outras ocorrências na faixa de domínio das rodovias (buracos no acostamento, placas danificadas, drenagem obstruída) colocam em risco a segurança de quem trafega. O operador precisa saber, no trecho em que está, onde existe uma ocorrência e qual a situação dela.
+O profissional de campo da Motiva usa a plataforma para acompanhar as ocorrências nas rodovias: galhos acima do permitido, buracos, placas danificadas e outros problemas na faixa de domínio.
 
-Nesta sprint, a plataforma **só consulta** dados fixos e mostra um histórico **simulado** de comandos de voz. Nada é cadastrado pelo usuário, e o agente de voz ainda não existe.
+Na Sprint 2, o MVP virou uma plataforma funcional:
+
+- **Trechos:** cadastra trechos (rodovia, nome, km inicial, km final e sentido) e escolhe o trecho atual.
+- **Ocorrências:** registra ocorrências no trecho atual com tipo, descrição e gravidade. Cada uma é gravada com o `trechoId`, a data e a hora.
+- **Consulta e filtro:** mostra só as ocorrências do trecho selecionado, com filtro por gravidade e por tipo. A gravidade aparece num selo colorido.
+- **Painel do trecho:** total de ocorrências, quantas são de gravidade alta, tipo mais frequente, quantas foram resolvidas e um alerta quando há muitas ocorrências graves sem solução.
+- **Status:** cada ocorrência pode ser marcada como aberta, em atendimento ou resolvida.
+- **Persistência:** tudo fica salvo no navegador. Apertar F5 não apaga nada.
+
+As interações por voz continuam simuladas: o agente de voz ainda não existe.
 
 ## Quem usa
 
 Operadores da Motiva: o profissional de campo, que está na rodovia, e a equipe de atendimento, que acompanha as ocorrências.
 
-## O que cada tela faz
+## Telas
 
 | Tela | O que mostra |
 |---|---|
-| **Início** | O problema, quem usa, quatro indicadores, os gráficos e a tabela de leitura rápida dos trechos |
-| **Consultas** | Lista dos trechos monitorados, com rodovia, km, sentido, situação e data da última atualização |
-| **Interações** | Histórico simulado de comandos que o operador teria falado ao agente de voz, com data e resposta fixa |
-| **Dashboard** | Os mesmos gráficos da tela inicial, isolados |
+| **Início** | O problema, quatro indicadores calculados a partir do estado, os gráficos do recorte simulado e a tabela dos trechos |
+| **Trechos** | Formulário de cadastro e lista dos trechos, com botão para escolher o trecho atual |
+| **Ocorrências** | Painel do trecho atual, formulário de registro e histórico com filtro, selo de gravidade e troca de status |
+| **Interações** | Histórico simulado de comandos de voz |
+| **Dashboard** | Os gráficos do recorte simulado de outubro |
 
-## De onde vêm os dados
+## Como o estado está organizado
 
-Todos os dados são **simulados** para a sprint. Não são um boletim oficial da Motiva.
+O `App.jsx` é o único dono dos dados. Ele guarda três estados:
 
-| Arquivo | Conteúdo |
+| Estado | O que guarda |
 |---|---|
-| `src/data/plataforma.js` | Nome da plataforma, textos do problema e do usuário |
-| `src/data/trechos.js` | 4 trechos monitorados: SP-280 (km 8 a 10 e km 61 a 70), SP-270 (km 18 a 25) e SP-021 (km 12 a 16) |
-| `src/data/interacoes.js` | 4 comandos de voz simulados, cada um com texto, data e resposta fixa |
-| `src/data/resumoDashboard.js` | Recorte simulado de 34 ocorrências registradas em outubro, usado pelos gráficos |
+| `trechos` | Lista de trechos (`id`, `rodovia`, `nome`, `kmInicial`, `kmFinal`, `sentido`, `situacao`, `atencao`, `atualizadoEm`) |
+| `trechoAtualId` | O `id` do trecho escolhido, ou `null` |
+| `ocorrencias` | Lista de ocorrências de todos os trechos |
 
-## Indicadores e gráficos
+Cada ocorrência tem este formato:
 
-**Indicadores da tela inicial**
+```js
+{
+  id: 'o-…',              // único, gerado com crypto.randomUUID()
+  trechoId: 't-sp280-8',  // carimbo do trecho dono da ocorrência
+  tipo: 'vegetacao',      // vegetacao | buraco | sinalizacao | outro
+  descricao: 'Galhos encobrindo a placa do km 9',
+  gravidade: 'alta',      // baixa | media | alta
+  status: 'aberta',       // aberta | em-atendimento | resolvida
+  data: '2026-11-03T08:40:00.000Z',
+}
+```
 
-- **Trechos na malha:** quantidade de trechos em `trechos.js`
-- **Em atenção:** trechos marcados com `atencao: true`
-- **Comandos simulados:** quantidade de interações em `interacoes.js`
-- **Ocorrências no recorte:** soma das ocorrências do gráfico de barras (34)
+**Isolamento por trecho:** o App filtra `ocorrencias` pelo `trechoAtualId` antes de passar para a tela. O histórico de um trecho nunca mostra ocorrências de outro.
 
-> Os gráficos usam um **recorte de 34 ocorrências de outubro**. Esse número não é a contagem dos 4 trechos da tela de Consultas: os trechos são os pontos monitorados, e o recorte é o total de ocorrências registradas no mês.
+As telas recebem os dados e as funções por props (`onSalvarTrecho`, `onSelecionarTrecho`, `onSalvarOcorrencia`, `onAtualizarStatus`). Os componentes avisam o App, e o App atualiza o estado.
 
-**Gráfico de barras: ocorrências por tipo.** Responde *"quais problemas mais aparecem?"*
-Vegetação/galhos 9, buraco 6, sinalização 4, drenagem 3, animal na pista 5, veículo parado 7. Total: 34.
+Os valores aceitos de tipo, gravidade e status ficam em `src/data/opcoes.js`. O formulário, o filtro e o selo leem a mesma lista.
 
-**Gráfico de pizza: ocorrências por rodovia.** Responde *"onde os problemas se concentram?"*
-SP-280: 18, SP-270: 9, SP-021: 7. Total: 34, o mesmo recorte das barras dividido por rodovia.
+## Como o localStorage está organizado
 
-**Velocímetros**
+- **Chave:** `motiva-app-dados-v1`
+- **Valor:** um único objeto `{ trechos, trechoAtualId, ocorrencias }`
+- **Leitura:** `carregarDados()` (em `src/utils/armazenamento.js`) roda uma vez, na criação do estado. Se não houver nada salvo, a plataforma começa com os trechos e as ocorrências de exemplo de `src/data/`.
+- **Gravação:** um `useEffect` no `App.jsx` chama `salvarDados()` sempre que um dos três estados muda.
 
-- **Atendidas no prazo (68/100):** percentual das ocorrências resolvidas em até 24h
-- **Poda pendente (6/9):** das 9 ocorrências de vegetação do recorte, quantas ainda aguardam poda
-- **Cobertura da inspeção (54/100):** percentual dos km previstos que já foram percorridos no mês
+Para voltar aos dados de exemplo: DevTools (Cmd + Option + I) > Application > Local Storage > apagar a chave `motiva-app-dados-v1` e recarregar.
 
-## Identidade visual
+## Painel do trecho
 
-Paleta inspirada na sinalização de rodovias: **verde das placas** (cor principal), **amarelo de sinalização** (destaque) e **laranja dos cones de obra** (indicadores e alertas). As cores estão definidas como variáveis em `:root`, no `src/index.css`.
+O cálculo fica em `src/utils/analisarTrecho.js`. A função recebe as ocorrências do trecho atual e devolve:
+
+| Campo | Significado |
+|---|---|
+| `total` | Quantas ocorrências o trecho tem |
+| `graves` | Quantas são de gravidade alta |
+| `gravesPendentes` | Quantas são de gravidade alta e ainda não foram resolvidas |
+| `resolvidas` | Quantas estão com status resolvida |
+| `tipoFrequente` | O tipo que mais aparece |
+| `alerta` | `true` quando há **3 ou mais** ocorrências de gravidade alta sem solução |
+
+O alerta conta só as graves não resolvidas: quando a equipe resolve uma, o alerta pode sumir.
+
+## Componentes
+
+| Componente | Função |
+|---|---|
+| `FormTrecho` | Formulário controlado de cadastro de trecho, com validação dos km |
+| `ListaTrechos` | Lista os trechos (reaproveita o `CardTrecho`) e permite escolher o atual |
+| `FormOcorrencia` | Formulário controlado de tipo, gravidade e descrição |
+| `ListaOcorrencias` | Histórico do trecho com filtro por gravidade e tipo e troca de status |
+| `PainelTrecho` | Mostra o resumo calculado por `analisarTrecho` e o alerta |
+| `Selo` | Mostra a gravidade com uma cor para cada valor |
+
+## Gráficos
+
+Os gráficos do Início e do Dashboard continuam mostrando o **recorte simulado de 34 ocorrências de outubro** da Sprint 1 (barras por tipo, pizza por rodovia e velocímetros). Os indicadores do Início e o painel do trecho já são calculados a partir do estado.
 
 ## Como rodar
 
@@ -78,42 +119,45 @@ Para gerar a versão de produção:
 npm run build
 ```
 
+## Prints das telas
+
+![Início](docs/prints/inicio.png)
+![Trechos](docs/prints/trechos.png)
+![Ocorrências e painel do trecho](docs/prints/ocorrencias.png)
+![Filtro por gravidade](docs/prints/filtro.png)
+
 ## Tecnologias
 
-- React 19 + Vite 8
-- Chart.js + react-chartjs-2 (gráficos)
-- Navegação entre telas feita com `useState`, sem React Router
+- React 19 + Vite
+- Chart.js + react-chartjs-2
+- Navegação entre telas com `useState`, sem React Router
+- `localStorage` para persistência
 
 ## Estrutura de pastas
 
 ```
 src/
-  components/   peças reutilizáveis (Header, Nav, Layout, cards, gráficos, tabela)
-  pages/        telas (Home, Consultas, Interacoes, Dashboard)
-  data/         arrays e objetos fixos da sprint
-  utils/        funções sem JSX (formatar datas, somar, registrar o Chart.js)
+  components/   peças reutilizáveis (formulários, listas, selo, painel, gráficos)
+  pages/        telas (Home, Trechos, Ocorrencias, Interacoes, Dashboard)
+  data/         dados de exemplo e listas de opções
+  utils/        funções sem JSX (formatar, analisarTrecho, armazenamento, charts)
 ```
 
 ## Integrantes e divisão de tarefas
 
 | Integrante | RM | Responsável por |
 |---|---|---|
-| Mariana Pergentino Fonseca | 568252 | _preencher_ |
-| _nome_ | _RM_ | _preencher_ |
-| _nome_ | _RM_ | _preencher_ |
-| _nome_ | _RM_ | _preencher_ |
+| Alexandre | _RM_ | Estado e persistência: `App.jsx`, `armazenamento.js`, `ocorrencias.js`, `Nav.jsx`, `Home.jsx` |
+| Roberto Batista de Oliveira | _RM_ | Formulários e telas: `FormTrecho`, `ListaTrechos`, `FormOcorrencia`, páginas `Trechos` e `Ocorrencias` |
+| André | _RM_ | Lista, filtros e painel: `opcoes.js`, `analisarTrecho.js`, `formatar.js`, `Selo`, `ListaOcorrencias`, `PainelTrecho` |
+| Mariana Pergentino Fonseca | 568252 | Organização, estilos da Sprint 2, README, prints, vídeo e entrega |
 
-## O que fica para a Sprint 2
+## Vídeo
 
-Os comentários `// TODO Sprint 2` no código marcam onde cada item vai entrar:
+Fluxo completo em até 3 minutos: [link do YouTube](COLE_AQUI_O_LINK)
 
-- Formulário para cadastrar trechos e ocorrências
-- Filtro por gravidade ou tipo de ocorrência
-- Selo de gravidade (baixa, média, alta)
-- Status da ocorrência (aberta, em atendimento, resolvida)
-- Painel calculado por trecho (`src/utils/analisarTrecho.js`)
-- Dados salvos no `localStorage`, para não se perderem ao recarregar a página
+## O que fica para a próxima sprint
 
-## Além do pedido
-
-_Nada além do escopo da Sprint 1 até o momento._
+- Agente de voz de verdade no lugar das interações simuladas
+- Gráficos do Dashboard calculados a partir das ocorrências salvas
+- Editar e excluir trechos e ocorrências

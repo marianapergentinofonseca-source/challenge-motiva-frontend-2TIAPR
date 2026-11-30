@@ -3,7 +3,7 @@ export default function Header({ marca, complemento, curso }) {
     <div className="marca-linha">
       <div className="marca">
         <span className="marca-icone" aria-hidden="true">
-          MC
+          MA
         </span>
         <div>
           <strong>{marca}</strong>
