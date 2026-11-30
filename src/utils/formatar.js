@@ -13,7 +13,9 @@ export function somar(valores) {
   return total
 }
 
-// TODO Sprint 2: criar src/utils/analisarTrecho.js, no espírito do
-// analisarPerfil do CardioIA. A função recebe as ocorrências do trecho
-// atual e devolve total, quantas são de gravidade alta, o tipo mais
-// frequente e se cabe um alerta. Não implementem isso na Sprint 1.
+// Troca o valor salvo ('media') pelo texto da tela ('Média').
+// lista é TIPOS, GRAVIDADES ou STATUS, de src/data/opcoes.js.
+export function rotuloDe(lista, valor) {
+  const item = lista.find((opcao) => opcao.valor === valor)
+  return item ? item.rotulo : valor
+}
