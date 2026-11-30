@@ -1,6 +1,7 @@
 const itens = [
   { id: 'inicio', rotulo: 'Início' },
-  { id: 'consultas', rotulo: 'Consultas' },
+  { id: 'trechos', rotulo: 'Trechos' },
+  { id: 'ocorrencias', rotulo: 'Ocorrências' },
   { id: 'interacoes', rotulo: 'Interações' },
   { id: 'dashboard', rotulo: 'Dashboard' },
 ]

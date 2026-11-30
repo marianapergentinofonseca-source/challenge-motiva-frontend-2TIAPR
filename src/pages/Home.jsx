@@ -1,32 +1,29 @@
 import PainelGraficos from '../components/PainelGraficos.jsx'
 import TabelaTrechos from '../components/TabelaTrechos.jsx'
 import { plataforma } from '../data/plataforma.js'
-import { ocorrenciasPorTipo } from '../data/resumoDashboard.js'
-import { somar } from '../utils/formatar.js'
 
-export default function Home({ trechos, interacoes, onNavegar }) {
+export default function Home({ trechos, ocorrencias, onNavegar }) {
   const emAtencao = trechos.filter((trecho) => trecho.atencao).length
-  const ocorrenciasMes = somar(ocorrenciasPorTipo.valores)
+  const abertas = ocorrencias.filter((item) => item.status !== 'resolvida').length
 
   return (
     <section className="painel">
       <div className="abertura">
-        <p className="nota-exemplo">Exemplo de aula. Substituam pelo problema do grupo.</p>
         <h2>{plataforma.problemaTitulo}</h2>
         <p className="lead">{plataforma.problemaTexto}</p>
         <p className="meta">
           {plataforma.usuario}. {plataforma.resumo}
         </p>
         <p className="acoes">
-          <button type="button" className="link-acao" onClick={() => onNavegar('consultas')}>
-            Consultar trechos
+          <button type="button" className="link-acao" onClick={() => onNavegar('trechos')}>
+            Cadastrar ou escolher trecho
           </button>
           <button
             type="button"
             className="link-acao secundario"
-            onClick={() => onNavegar('interacoes')}
+            onClick={() => onNavegar('ocorrencias')}
           >
-            Ler interações
+            Registrar ocorrência
           </button>
         </p>
       </div>
@@ -41,12 +38,12 @@ export default function Home({ trechos, interacoes, onNavegar }) {
           <dd>{emAtencao}</dd>
         </div>
         <div className="ind ind-teal">
-          <dt>Comandos simulados</dt>
-          <dd>{interacoes.length}</dd>
+          <dt>Ocorrências registradas</dt>
+          <dd>{ocorrencias.length}</dd>
         </div>
         <div className="ind ind-ceu">
-          <dt>Ocorrências no recorte</dt>
-          <dd>{ocorrenciasMes}</dd>
+          <dt>Ainda não resolvidas</dt>
+          <dd>{abertas}</dd>
         </div>
       </dl>
 

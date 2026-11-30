@@ -1,0 +1,68 @@
+// Ocorrências de exemplo, usadas só na primeira vez que a plataforma abre
+// (quando o localStorage ainda está vazio). Depois disso, valem os dados salvos.
+// trechoId precisa ser igual a um id de src/data/trechos.js.
+export const ocorrencias = [
+  {
+    id: 'o-1',
+    trechoId: 't-sp280-8',
+    tipo: 'vegetacao',
+    descricao: 'Galhos acima do permitido encobrindo a placa de velocidade no km 9',
+    gravidade: 'alta',
+    status: 'aberta',
+    data: '2026-11-03T08:40:00',
+  },
+  {
+    id: 'o-2',
+    trechoId: 't-sp280-8',
+    tipo: 'sinalizacao',
+    descricao: 'Placa do km 10 escondida pela copa de uma árvore',
+    gravidade: 'alta',
+    status: 'em-atendimento',
+    data: '2026-11-05T14:10:00',
+  },
+  {
+    id: 'o-3',
+    trechoId: 't-sp280-8',
+    tipo: 'vegetacao',
+    descricao: 'Mato alto invadindo o acostamento perto do km 8',
+    gravidade: 'media',
+    status: 'resolvida',
+    data: '2026-10-28T10:05:00',
+  },
+  {
+    id: 'o-4',
+    trechoId: 't-sp280-61',
+    tipo: 'buraco',
+    descricao: 'Buraco no acostamento do km 65, sentido capital',
+    gravidade: 'alta',
+    status: 'em-atendimento',
+    data: '2026-11-06T09:20:00',
+  },
+  {
+    id: 'o-5',
+    trechoId: 't-sp280-61',
+    tipo: 'outro',
+    descricao: 'Animal morto no acostamento do km 63, já recolhido',
+    gravidade: 'baixa',
+    status: 'resolvida',
+    data: '2026-11-01T07:45:00',
+  },
+  {
+    id: 'o-6',
+    trechoId: 't-sp270-18',
+    tipo: 'sinalizacao',
+    descricao: 'Placa de velocidade danificada no km 20',
+    gravidade: 'media',
+    status: 'aberta',
+    data: '2026-11-04T16:30:00',
+  },
+  {
+    id: 'o-7',
+    trechoId: 't-sp021-12',
+    tipo: 'outro',
+    descricao: 'Drenagem obstruída no acostamento do km 14',
+    gravidade: 'media',
+    status: 'aberta',
+    data: '2026-11-02T11:15:00',
+  },
+]
